@@ -2,7 +2,7 @@
 module Session.Binary.Base where
 
   data SessionType : Set where
-    -- waits the channel to be closed
+    -- waits for the channel to be closed
     end? : SessionType
     -- closes the channel
     end! : SessionType
@@ -22,3 +22,13 @@ module Session.Binary.Base where
     dual-end! : end! dual end?
     dual?     : ∀ {u v} t -> u dual v -> (¿ t then u) dual (! t then v)
     dual!     : ∀ {u v} t -> u dual v -> (! t then u) dual (¿ t then v)
+
+  {-
+    Exercise 2.1.3.a
+    Function that returns the unique dual of a session type
+  -}
+  dual-of : SessionType -> SessionType
+  dual-of end? = end!
+  dual-of end! = end?
+  dual-of (¿ t then u) = ! t then (dual-of u)
+  dual-of (! t then u) = ¿ t then (dual-of u)
