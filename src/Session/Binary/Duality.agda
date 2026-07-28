@@ -31,7 +31,7 @@ not-reflex (! u then v) ()
 
   Duality is not transitive, because if it were, end? would be dual to itself
 -}
-not-trans : ¬ (∀ u v t -> u dual v -> v dual t -> u dual t)
+not-trans : ¬ (∀ t u v -> t dual u -> u dual v -> t dual v)
 not-trans trans = not-reflex end? (trans end? end! end? dual-end? dual-end!)
 
 {-
@@ -56,7 +56,7 @@ not-trans trans = not-reflex end? (trans end? end! end? dual-end? dual-end!)
   (! t then w1) ≡ (! t then w2)
               u ≡ v
 -}
-uniqueness : ∀ {u v t} -> t dual u -> t dual v -> u ≡ v
+uniqueness : ∀ {t u v} -> t dual u -> t dual v -> u ≡ v
 uniqueness dual-end? dual-end? = refl
 uniqueness dual-end! dual-end! = refl
 uniqueness (dual? t d1) (dual? .t d2) = cong (! t then_) (uniqueness d1 d2)
@@ -81,5 +81,5 @@ apply-dual-of-twice (! t then u) = cong (! t then_) (apply-dual-of-twice u)
   Exercise 2.1.4
   My dual's dual is myself
 -}
-apply-dual-twice : ∀ {u v t} -> t dual u -> u dual v -> t ≡ v
+apply-dual-twice : ∀ {t u v} -> t dual u -> u dual v -> t ≡ v
 apply-dual-twice  d1 d2 = uniqueness (sym d1) d2
